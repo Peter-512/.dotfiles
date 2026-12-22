@@ -68,3 +68,7 @@ cask "spotify"
 cask "tableplus"
 cask "whatsapp"
 cask "zulu@17"
+
+# Needed by agent skills (npm-login uses gauth; repos use just recipes)
+brew "gauth"
+brew "just"

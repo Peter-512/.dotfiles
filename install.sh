@@ -52,6 +52,13 @@ echo "
 # -------------------
 # "
 
+echo "Installing agent skills..."
+~/.dotfiles/skills.sh
+
+echo "
+-------------------
+"
+
 echo "Installing antigen..."
 if [ ! -f ~/antigen.zsh ]; then
     curl -L https://raw.githubusercontent.com/zsh-users/antigen/master/bin/antigen.zsh > ~/antigen.zsh
