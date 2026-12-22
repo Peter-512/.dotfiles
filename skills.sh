@@ -31,3 +31,12 @@ add git@github.com:datacamp-engineering/skills.git \
 # Third-party: cmux skills.
 add manaflow-ai/cmux -s cmux -s cmux-browser -s cmux-markdown -s cmux-settings -s cmux-workspace
 add anyoneanderson/agent-skills -s cmux-delegate -s cmux-fork -s cmux-second-opinion
+
+# watch-pr: put the bundled pr-watch worker on PATH and install its launchd agent
+# (needs cmux, see Brewfile). Skipped if the private skills repo was not installed.
+PR_WATCH="$HOME/.claude/skills/watch-pr/scripts/pr-watch"
+if [ -f "$PR_WATCH" ]; then
+    mkdir -p "$HOME/.local/bin"
+    ln -sf "$PR_WATCH" "$HOME/.local/bin/pr-watch"
+    "$PR_WATCH" install || echo "WARNING: pr-watch launchd install failed" >&2
+fi
